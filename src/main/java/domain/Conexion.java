@@ -2,19 +2,17 @@ package domain;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 
 public class Conexion {
 
-    public Connection getConexion() {
-        Connection conexion = null;
-        try{
-            conexion = DriverManager.getConnection("jdbc:mysql://localhost:3306/twitter", "root", "12345");
-            if (conexion != null){
-                System.out.println("CONEXION EXITOSA");
-            }
-        }catch(Exception e){
-            System.out.println("EROR AL ESTABLECER CONEXION");
-        }
-        return conexion;
+    private static final String URL = "jdbc:mysql://localhost:3306/twitter";
+    private static final String USER = "root";
+    private static final String PASS = "12345";
+
+    private Conexion(){}
+
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASS);
     }
 }
